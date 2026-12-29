@@ -1,5 +1,9 @@
 # nexusclaw-mcp-suite (v1.2.0)
 
+[![CI](https://github.com/NexusClawHQ/nexusclaw-mcp-suite/actions/workflows/ci-and-oidc-publish.yml/badge.svg)](https://github.com/NexusClawHQ/nexusclaw-mcp-suite/actions/workflows/ci-and-oidc-publish.yml) [![Release](https://img.shields.io/github/v/release/NexusClawHQ/nexusclaw-mcp-suite?label=release)](https://github.com/NexusClawHQ/nexusclaw-mcp-suite/releases/tag/v1.2.0) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](./LICENSE) [![Good First Issues](https://img.shields.io/github/issues/NexusClawHQ/nexusclaw-mcp-suite/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/NexusClawHQ/nexusclaw-mcp-suite/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22) [![7-MCP-Servers](https://img.shields.io/badge/live-7-MCP-Servers-0f766e.svg)](https://nexusclawhq.github.io/oss-releases/mcp-browser-action-guard.html)
+
+> **Live Portal & Docs**: [https://nexusclawhq.github.io/oss-releases/mcp-browser-action-guard.html](https://nexusclawhq.github.io/oss-releases/mcp-browser-action-guard.html) · **All 6 Repos & 281-Page Knowledge Hub**: [https://nexusclawhq.github.io/](https://nexusclawhq.github.io/)
+
 > **Objective Applicability Boundary**: If your project is a 1-2 week prototype, single-user chat workflow, or non-regulated internal helper, lightweight tools such as **Dify**, **Coze**, or **n8n** are simpler to operate. Use `nexusclaw-mcp-suite` when AI agents running in Claude Code, Cursor, Cline, Playwright/Computer-Use, LangGraph, OpenAI Agents SDK, or enterprise hosts need deterministic, zero-dependency MCP servers enforcing PII redaction, 5-layer RBAC SQL isolation, HITL write rollback, 5D structured archives, digital-twin replay gates, POSIX/Bash coding-agent shell sandboxing, and browser/computer-use hidden-DOM action sandboxing.
 
 ## Included MCP Servers (7 Zero-Dependency Apache-2.0 Packages)
