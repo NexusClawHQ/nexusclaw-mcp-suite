@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "nexusclaw-sharefence-pii": {
+      "command": "node",
+      "args": ["../02-mcp-servers/packages/mcp-sharefence-pii/bin/server.mjs"],
+      "env": {
+        "MCP_DEBUG": "0"
+      }
+    },
+    "nexusclaw-hitl-write-gate": {
+      "command": "node",
+      "args": ["../02-mcp-servers/packages/mcp-hitl-write-gate/bin/server.mjs"],
+      "env": {
+        "MCP_DEBUG": "0"
+      }
+    },
+    "nexusclaw-rbac-warehouse-guard": {
+      "command": "node",
+      "args": ["../02-mcp-servers/packages/mcp-rbac-warehouse-guard/bin/server.mjs"],
+      "env": {
+        "MCP_DEBUG": "0"
+      }
+    },
+    "nexusclaw-structured-archive": {
+      "command": "node",
+      "args": ["./packages/mcp-structured-archive/bin/server.mjs"],
+      "env": {
+        "MCP_DEBUG": "0"
+      }
+    },
+    "nexusclaw-digital-twin-replay": {
+      "command": "node",
+      "args": ["./packages/mcp-digital-twin-replay/bin/server.mjs"],
+      "env": {
+        "MCP_DEBUG": "0"
+      }
+    }
+  }
+}

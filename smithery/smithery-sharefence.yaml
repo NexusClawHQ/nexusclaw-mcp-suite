@@ -1,0 +1,26 @@
+# Smithery configuration for @nexusclaw/mcp-sharefence-pii
+# Docs: https://smithery.ai/docs/config#smitheryyaml
+
+build:
+  dockerfile: packages/mcp-sharefence-pii/Dockerfile
+  dockerBuildPath: packages/mcp-sharefence-pii
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      mcpDebug:
+        type: boolean
+        default: false
+        description: Emit protocol diagnostics to stderr while keeping stdout strictly JSON-RPC 2.0.
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["/app/bin/server.mjs"],
+      env: {
+        MCP_DEBUG: config.mcpDebug ? "1" : "0"
+      }
+    })
+  exampleConfig:
+    mcpDebug: false

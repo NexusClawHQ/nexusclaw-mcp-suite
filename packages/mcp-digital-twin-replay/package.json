@@ -1,0 +1,50 @@
+{
+  "name": "@nexusclaw/mcp-digital-twin-replay",
+  "mcpName": "cn.nexusclaw/mcp-digital-twin-replay",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server productizing NexusClaw's 1:1 digital twin snapshot isolation, golden regression replay, policy version diffing, and atomic SHA-256 hash-chained policy promotion.",
+  "type": "module",
+  "main": "./src/server.mjs",
+  "exports": {
+    ".": "./src/server.mjs",
+    "./engine": "./src/twin-engine.mjs",
+    "./protocol": "./src/protocol.mjs"
+  },
+  "bin": {
+    "mcp-digital-twin-replay": "./bin/server.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "README.zh-CN.md",
+    "Dockerfile"
+  ],
+  "scripts": {
+    "start": "node ./bin/server.mjs",
+    "test": "node --test ./test/server.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {},
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "digital-twin",
+    "regression-replay",
+    "golden-cases",
+    "policy-promotion",
+    "anti-regression",
+    "nexusclaw",
+    "enterprise-ai"
+  ],
+  "author": "NexusClaw Engineering <engineering@nexusclaw.cn>",
+  "license": "Apache-2.0",
+  "homepage": "https://nexusclaw.cn",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NexusClawHQ/nexusclaw-mcp-servers.git",
+    "directory": "packages/mcp-digital-twin-replay"
+  }
+}

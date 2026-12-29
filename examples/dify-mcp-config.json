@@ -1,0 +1,43 @@
+{
+  "schema": "dify-mcp-strategy-v1",
+  "description": "NexusClaw enterprise governance MCP servers for Dify Agent Strategy / MCP bridge plugins. Note: For 1-2 week prototypes without regulated data or ERP write risk, native Dify workflow nodes are simpler than adding external MCP gateways.",
+  "mcpServers": {
+    "nexusclaw-sharefence-pii": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@nexusclaw/mcp-sharefence-pii"],
+      "timeoutSeconds": 30,
+      "enabledTools": [
+        "scan_pii",
+        "redact_payload",
+        "restore_payload",
+        "audit_regex_gaps"
+      ]
+    },
+    "nexusclaw-hitl-write-gate": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@nexusclaw/mcp-hitl-write-gate"],
+      "timeoutSeconds": 30,
+      "enabledTools": [
+        "propose_write_action",
+        "decide_approval",
+        "execute_approved_action",
+        "rollback_action",
+        "verify_audit_chain"
+      ]
+    },
+    "nexusclaw-rbac-warehouse-guard": {
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@nexusclaw/mcp-rbac-warehouse-guard"],
+      "timeoutSeconds": 30,
+      "enabledTools": [
+        "check_five_layer_access",
+        "validate_sql_query",
+        "rewrite_scoped_query",
+        "simulate_archive_access"
+      ]
+    }
+  }
+}

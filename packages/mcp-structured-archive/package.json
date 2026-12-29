@@ -1,0 +1,50 @@
+{
+  "name": "@nexusclaw/mcp-structured-archive",
+  "mcpName": "cn.nexusclaw/mcp-structured-archive",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server implementing a 3D structured enterprise archive with immutable SHA-256 timelines, role and store/region isolation, artifact binding, completeness auditing, and redacted handover export.",
+  "type": "module",
+  "main": "./src/server.mjs",
+  "exports": {
+    ".": "./src/server.mjs",
+    "./engine": "./src/archive-engine.mjs",
+    "./protocol": "./src/protocol.mjs"
+  },
+  "bin": {
+    "mcp-structured-archive": "./bin/server.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "README.zh-CN.md",
+    "Dockerfile"
+  ],
+  "scripts": {
+    "start": "node ./bin/server.mjs",
+    "test": "node --test ./test/server.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {},
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "structured-archive",
+    "enterprise-memory",
+    "role-isolation",
+    "handover-dossier",
+    "audit-trail",
+    "nexusclaw",
+    "enterprise-ai"
+  ],
+  "author": "NexusClaw Engineering <engineering@nexusclaw.cn>",
+  "license": "Apache-2.0",
+  "homepage": "https://nexusclaw.cn",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NexusClawHQ/nexusclaw-mcp-servers.git",
+    "directory": "packages/mcp-structured-archive"
+  }
+}

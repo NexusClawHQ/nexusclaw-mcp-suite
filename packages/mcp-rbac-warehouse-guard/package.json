@@ -1,0 +1,52 @@
+{
+  "name": "@nexusclaw/mcp-rbac-warehouse-guard",
+  "mcpName": "cn.nexusclaw/mcp-rbac-warehouse-guard",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server implementing NexusClaw 5-layer default-deny RBAC (org > object > field > record > action), lexical/structural SQL firewall, scoped analytics query rewriter, and multi-role business archive access simulation.",
+  "type": "module",
+  "main": "./src/server.mjs",
+  "exports": {
+    ".": "./src/server.mjs",
+    "./engine": "./src/rbac-sql-engine.mjs",
+    "./protocol": "./src/protocol.mjs"
+  },
+  "bin": {
+    "mcp-rbac-warehouse-guard": "./bin/server.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "README.zh-CN.md",
+    "Dockerfile"
+  ],
+  "scripts": {
+    "start": "node ./bin/server.mjs",
+    "test": "node --test ./test/server.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {},
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "rbac",
+    "abac",
+    "sql-guardrail",
+    "sql-firewall",
+    "bi-analytics",
+    "warehouse-security",
+    "row-level-security",
+    "nexusclaw",
+    "enterprise-ai"
+  ],
+  "author": "NexusClaw Engineering <engineering@nexusclaw.cn>",
+  "license": "Apache-2.0",
+  "homepage": "https://nexusclaw.cn",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NexusClawHQ/nexusclaw-mcp-servers.git",
+    "directory": "packages/mcp-rbac-warehouse-guard"
+  }
+}

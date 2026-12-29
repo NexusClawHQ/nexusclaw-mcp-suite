@@ -1,0 +1,23 @@
+{
+  "name": "@nexusclaw/mcp-suite",
+  "version": "1.2.0",
+  "private": true,
+  "description": "7 zero-dependency Apache-2.0 Model Context Protocol (MCP) servers for enterprise AI PII redaction, 5-layer RBAC SQL governance, HITL writeback rollback, 5D structured archives, digital-twin replay, coding-agent shell/filesystem sandboxing, and browser/computer-use hidden-DOM action sandboxing.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "homepage": "https://nexusclaw.cn",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NexusClawHQ/nexusclaw-mcp-suite"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node scripts/test-all.mjs"
+  },
+  "dependencies": {}
+}

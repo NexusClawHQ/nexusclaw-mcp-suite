@@ -1,0 +1,52 @@
+{
+  "name": "@nexusclaw/mcp-hitl-write-gate",
+  "mcpName": "cn.nexusclaw/mcp-hitl-write-gate",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server implementing the NexusClaw Human-in-the-Loop (HITL) enterprise write gate with risk classification, canonical SHA-256 TOCTOU tamper blocking, retry circuit breaker, deterministic rollback, and hash-chained audit ledger.",
+  "type": "module",
+  "main": "./src/server.mjs",
+  "exports": {
+    ".": "./src/server.mjs",
+    "./engine": "./src/gate-engine.mjs",
+    "./protocol": "./src/protocol.mjs"
+  },
+  "bin": {
+    "mcp-hitl-write-gate": "./bin/server.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "README.zh-CN.md",
+    "Dockerfile"
+  ],
+  "scripts": {
+    "start": "node ./bin/server.mjs",
+    "test": "node --test ./test/server.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {},
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "hitl",
+    "human-in-the-loop",
+    "approval",
+    "toctou",
+    "audit-chain",
+    "rollback",
+    "circuit-breaker",
+    "nexusclaw",
+    "enterprise-ai"
+  ],
+  "author": "NexusClaw Engineering <engineering@nexusclaw.cn>",
+  "license": "Apache-2.0",
+  "homepage": "https://nexusclaw.cn",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NexusClawHQ/nexusclaw-mcp-servers.git",
+    "directory": "packages/mcp-hitl-write-gate"
+  }
+}

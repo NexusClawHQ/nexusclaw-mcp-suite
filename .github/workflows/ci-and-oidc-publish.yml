@@ -1,0 +1,55 @@
+name: MCP Suite CI and OIDC Publish
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run npm publish --dry-run without publishing"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  test-all-mcp:
+    name: Test All 7 Zero-Dep MCP Servers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Execute unified 7-server verification suite
+        run: npm test
+
+  publish-npm-oidc:
+    name: Publish npm Packages via OIDC Provenance
+    needs: test-all-mcp
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: npm-release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+      - name: Publish all 7 packages
+        env:
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          for pkg_dir in packages/*; do
+            [ -f "$pkg_dir/package.json" ] || continue
+            if [ "$DRY_RUN" = "true" ]; then
+              (cd "$pkg_dir" && npm publish --access public --dry-run)
+            else
+              (cd "$pkg_dir" && npm publish --access public --provenance)
+            fi
+          done

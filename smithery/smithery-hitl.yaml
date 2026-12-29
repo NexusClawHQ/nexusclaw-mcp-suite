@@ -1,0 +1,26 @@
+# Smithery configuration for @nexusclaw/mcp-hitl-write-gate
+# Docs: https://smithery.ai/docs/config#smitheryyaml
+
+build:
+  dockerfile: packages/mcp-hitl-write-gate/Dockerfile
+  dockerBuildPath: packages/mcp-hitl-write-gate
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      mcpDebug:
+        type: boolean
+        default: false
+        description: Emit protocol diagnostics to stderr while keeping stdout strictly JSON-RPC 2.0.
+  commandFunction: |-
+    (config) => ({
+      command: "node",
+      args: ["/app/bin/server.mjs"],
+      env: {
+        MCP_DEBUG: config.mcpDebug ? "1" : "0"
+      }
+    })
+  exampleConfig:
+    mcpDebug: false

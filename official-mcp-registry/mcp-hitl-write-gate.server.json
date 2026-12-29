@@ -1,0 +1,50 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "cn.nexusclaw/mcp-hitl-write-gate",
+  "title": "NexusClaw HITL Write Gate",
+  "description": "Zero-dep MCP server for HITL write approvals, SHA-256 TOCTOU blocking, circuit breaker & rollback.",
+  "version": "1.0.0",
+  "websiteUrl": "https://nexusclaw.cn",
+  "repository": {
+    "url": "https://github.com/NexusClawHQ/nexusclaw-mcp-servers",
+    "source": "github",
+    "subfolder": "packages/mcp-hitl-write-gate"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@nexusclaw/mcp-hitl-write-gate",
+      "version": "1.0.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MCP_DEBUG",
+          "description": "Set to 1 to emit protocol diagnostics to stderr while keeping stdout strictly JSON-RPC 2.0.",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "0"
+        }
+      ]
+    },
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/nexusclaw/mcp-hitl-write-gate:1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MCP_DEBUG",
+          "description": "Set to 1 to emit protocol diagnostics to stderr.",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "0"
+        }
+      ]
+    }
+  ]
+}
